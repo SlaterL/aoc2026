@@ -36,10 +36,7 @@ func part1(data string) int {
 	sum := 0
 
 	cur := 'r'
-	for i, r := range data {
-		if i == 0 {
-			cur = 'r'
-		}
+	for _, r := range data {
 		sum += getDist(cur, r)
 		cur = r
 	}
