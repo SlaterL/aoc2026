@@ -6,13 +6,13 @@ import (
 )
 
 func main() {
-	lines, err := internal.ReadLines("day2/t.txt")
+	lines, err := internal.ReadLines("day2/data.txt")
 	if err != nil {
 		panic(err)
 	}
 
-	part1(lines[0])
-	part2(lines[0])
+	fmt.Println("part1: ", part1(lines[0]))
+	fmt.Println("part1: ", part2(lines[0]))
 }
 
 var colors = map[rune]int{
@@ -32,7 +32,7 @@ func getDist(cur, tar rune) int {
 	return dist
 }
 
-func part1(data string) {
+func part1(data string) int {
 	sum := 0
 
 	cur := 'r'
@@ -43,12 +43,12 @@ func part1(data string) {
 		sum += getDist(cur, r)
 		cur = r
 	}
-	fmt.Println("part1:", sum)
+	return sum
 }
 
 const opt = "rvbgyo"
 
-func part2(data string) {
+func part2(data string) int {
 	counts := map[rune]int{}
 	for _, r := range data {
 		counts[r]++
@@ -61,5 +61,5 @@ func part2(data string) {
 			cur = r
 		}
 	}
-	fmt.Println("part2:", sum)
+	return sum
 }

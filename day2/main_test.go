@@ -38,3 +38,48 @@ func Test_getDist(t *testing.T) {
 		})
 	}
 }
+func Test_part2(t *testing.T) {
+	tests := []struct {
+		name string // description of this test case
+		// Named input parameters for target function.
+		data string
+		want int
+	}{
+		{
+			name: "given1",
+			data: "rybryb",
+			want: 32,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := part2(tt.data)
+			if got != tt.want {
+				t.Errorf("part1() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func Test_part1(t *testing.T) {
+	tests := []struct {
+		name string // description of this test case
+		// Named input parameters for target function.
+		data string
+		want int
+	}{
+		{
+			name: "given1",
+			data: "obbvb",
+			want: 16,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := part1(tt.data)
+			if got != tt.want {
+				t.Errorf("part1() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
