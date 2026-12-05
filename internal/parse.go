@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"os"
 	"strconv"
+	"strings"
 )
 
 func ReadLinesInt(path string) ([]int, error) {
@@ -24,12 +25,19 @@ func ReadLinesInt(path string) ([]int, error) {
 	return out, nil
 }
 
-func ReadString(path string) (string, error) {
-	content, err := os.ReadFile("example.txt")
+func ReadSplitSpace(path string) ([]string, error) {
+	s, err := ReadString(path)
 	if err != nil {
-		return "", nil
+		return nil, err
 	}
+	return strings.Split(s, " "), nil
+}
 
+func ReadString(path string) (string, error) {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
 	text := string(content)
 	return text, nil
 }
